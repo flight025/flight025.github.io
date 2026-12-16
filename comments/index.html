@@ -174,6 +174,12 @@
   margin: 0 auto;
   padding: 20px 0;
 }
+.zq-field {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
 .zq-search input[type="text"] {
   flex: 1 1 0 !important;
   min-width: 0 !important;
@@ -194,6 +200,22 @@
   border-color: #760411;
   outline: none;
 }
+.zq-ph {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;  
+}
+.zq-search input:not(:placeholder-shown) + .zq-ph { display: none; }
+.zq-ph .b { color: #4285F4; }
+.zq-ph .r { color: #EA4335; }
+.zq-ph .y { color: #FBBC05; }
+.zq-ph .g { color: #34A853; }
+.zq-ph .s { color: #888; }
 .zq-search button {
   flex: 0 0 auto !important;
   width: auto !important;
@@ -220,11 +242,12 @@
 </style>
 <p align="left"><strong>文章站外搜索✨</strong></p>
 <form class="zq-search" action='//www.google.com/search' method="get" accept-charset="utf-8" target="_blank">
-<input type="text" name="q" maxlength="50" placeholder="Google Search" aria-label="搜索关键词">
+<div class="zq-field">
+<input type="text" name="q" maxlength="50" placeholder=" " aria-label="Google 搜索">
+<span class="zq-ph" aria-hidden="true"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span><span class="s"> Search</span></span>
+</div>
 <input type="hidden" name="sitesearch" value="https://www.zaqizaba.xyz/">
 <button type="submit">搜索</button>
-</form>
-
 </form>
 
 
@@ -276,21 +299,40 @@
 
 
 <p align="left"><strong>Orb Farm🎆</strong></p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000;">
-  <iframe src="https://orb.farm/"
-          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-          frameborder="0"
-          allowfullscreen></iframe>
+<style>
+.zq-game { position: relative; width: 100%; overflow: hidden; background: #000; }
+.zq-game iframe { position: absolute; top: 0; left: 0; border: 0; max-width: none !important; transform-origin: 0 0; }
+.zq-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.zq-links a { font-size: 1rem; color: #760411; text-decoration: none; }
+.zq-links a:hover { color: #202020; }
+</style>
+<div class="zq-game" id="zq-orb">
+<iframe src="https://orb.farm/" title="Orb Farm" allowfullscreen></iframe>
 </div>
-<div style="display: flex; justify-content: flex-end; margin-top: 10px; padding-right: 5%; /* 使用百分比代替固定单位 */">
-  <a href="https://maxbittker.com/" target="_blank" 
-     style="font-size: 1rem; /* 使用rem单位 */ 
-            color: #760411; 
-            text-decoration: none; 
-            white-space: nowrap; /* 确保文字不换行 */" 
-     onmouseover="this.style.color='#202020'" 
-     onmouseout="this.style.color='#760411'">
-    <div align="right">游戏作者网站 - maxbittker.com</div>                
+<div class="zq-links">
+<a href="https://orb.farm/" target="_blank" rel="noopener">全屏打开游戏 ↗</a>
+<a href="https://maxbittker.com/" target="_blank" rel="noopener">游戏作者网站 - maxbittker.com</a>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('zq-orb');
+  var frame = box.querySelector('iframe');
+  var BASE_W = 960, BASE_H = 720;  
+  function fit() {
+    var w = box.clientWidth;
+    var small = w < BASE_W;
+    var vw = small ? BASE_W : w;
+    var vh = small ? BASE_H : w * 9 / 16;
+    var s = w / vw;
+    frame.style.width = vw + 'px';
+    frame.style.height = vh + 'px';
+    frame.style.transform = 'scale(' + s + ')';
+    box.style.height = vh * s + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>               
   </a>
 </div>
  </div>
